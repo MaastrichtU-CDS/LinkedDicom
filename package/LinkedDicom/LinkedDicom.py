@@ -19,8 +19,14 @@ class LinkedDicom:
         self.graphService = GraphService()
         self.ontologyPrefix = "https://johanvansoest.nl/ontologies/LinkedDicom/"
 
-    def processFolder(self, folderLocation, persistentStorage=False):
+    def processFolder(self, folderLocation, persistentStorage=False, skipSubfolder=None):
+        """Optionally prune entire subtrees before descending into them."""
         for root, subdirs, files in os.walk(folderLocation):
+            if skipSubfolder is not None:
+                subdirs[:] = [
+                    name for name in subdirs
+                    if not skipSubfolder(os.path.join(root, name))
+                ]
             for filename in files:
                 file_path = os.path.join(root, filename)
                 if(file_path.endswith(".dcm") or file_path.endswith(".DCM")):

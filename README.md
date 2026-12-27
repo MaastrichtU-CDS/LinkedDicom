@@ -39,11 +39,14 @@ Usage: ldcm-parse [OPTIONS] DICOM_INPUT_FOLDER
 Options:
   -o, --ontology-file TEXT  Location of ontology file to use for override.
   -fp, --file-persistent    Store file path while parsing metadata.
+  --skip-existing           Skip folders with a non-empty linkeddicom.ttl.
   --help                    Show this message and exit.
 ```
 
 The output is saved in linkeddicom.ttl in the DICOM_INPUT_FOLDER. This data can be used by importing it into an RDF endpoint (such as Apache Jena or GraphDB).
 **If you want to use the files afterwards to calculate DVH parameters, you need to include the -fp option.**
+
+Use `ldcm-parse --skip-existing DICOM_INPUT_FOLDER` to skip a folder and its descendants when it already contains a non-empty `linkeddicom.ttl`. Existing results stay in their original folders and are not merged into the parent output. This flag does not check for new files or changes in a skipped folder. Omit it to rebuild the complete output.
 
 ### Calculating DVH curves locally
 
